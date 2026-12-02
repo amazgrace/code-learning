@@ -5,7 +5,7 @@ public:
         dp[0] = 1; // 只有一种方式达到0
         for (int i = 0; i <= target; i++) { // 遍历背包
             for (int j = 0; j < nums.size(); j++) { // 遍历物品
-                if (i - nums[j] >= 0) dp[i] += dp[i - nums[j]];
+                if (i - nums[j] >= 0 && dp[i] <= INT_MAX - dp[i - nums[j]]) dp[i] += dp[i - nums[j]];
             }
         }
         return dp[target];
