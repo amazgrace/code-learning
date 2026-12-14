@@ -5,12 +5,17 @@ public:
         if (nums.empty()) return result;
         stack<int> st;
         st.push(0);
-        for (int i = 1; i < nums.size(); ++i) {
-            while (!st.empty() && nums[i] > nums[st.top()]) {
-                result[st.top()] = nums[i];
-                st.pop();
+        for (int i = 1; i < nums.size() * 2; ++i) {
+            if (nums[i % nums.size()] < nums[st.top()]) st.push(i % nums.size());
+            else if (nums[i % nums.size()] == nums[st.top()]) st.push(i % nums.size());
+            else {
+                while (!st.empty() && nums[i % nums.size()] > nums[st.top()]) {
+                    result[st.top()] = nums[i % nums.size()];
+                    st.pop();
+                }
+                st.push(i % nums.size());
             }
-            st.push(i);
         }
+        return result;
     }
 };
